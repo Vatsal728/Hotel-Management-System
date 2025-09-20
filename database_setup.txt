@@ -1,0 +1,37 @@
+-- Filename: database_setup.txt
+
+-- This file documents the SQL schema for the Hotel Management System.
+-- This is a blueprint for the database structure.
+
+-- Step 1: Create the database
+CREATE DATABASE hotel_db;
+USE hotel_db;
+
+-- Step 2: Create the table for rooms
+-- This table stores all information related to hotel rooms.
+CREATE TABLE rooms (
+    room_number INT PRIMARY KEY,
+    category VARCHAR(50) NOT NULL,       -- e.g., 'Single', 'Double', 'Suite'
+    price DECIMAL(10, 2) NOT NULL,       -- Price per night
+    is_available BOOLEAN DEFAULT TRUE    -- Status of the room
+);
+
+-- Step 3: Create the table for bookings
+-- This table stores all booking records.
+CREATE TABLE bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    guest_name VARCHAR(100) NOT NULL,
+    room_number INT,
+    check_in_date DATE NOT NULL,
+    check_out_date DATE NOT NULL,
+    FOREIGN KEY (room_number) REFERENCES rooms(room_number)
+);
+
+-- Step 4: Insert sample data to populate the rooms table
+-- This provides initial data for the system to work with.
+INSERT INTO rooms (room_number, category, price) VALUES
+(101, 'Single', 2500.00),
+(102, 'Single', 2500.00),
+(201, 'Double', 4000.00),
+(202, 'Double', 4000.00),
+(301, 'Suite', 7500.00);
